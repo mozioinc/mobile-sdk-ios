@@ -289,6 +289,7 @@
 				DEVELOPMENT_TEAM = 4A4E4V9N95;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sample App";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This sample app wants to use your location when the app is foregrounded";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -324,6 +325,7 @@
 				DEVELOPMENT_TEAM = 4A4E4V9N95;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sample App";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This sample app wants to use your location when the app is foregrounded";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

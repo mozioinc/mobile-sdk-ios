@@ -44,12 +44,20 @@ class ApplicationDelegate: NSObject, UIApplicationDelegate {
 
 class SceneDelegate: NSObject, UIWindowSceneDelegate {
     func scene(_: UIScene, willConnectTo _: UISceneSession, options _: UIScene.ConnectionOptions) {
+        // The SDK's console logs: everything in debug builds, none in release builds.
+        // Log handlers receive the logs either way.
+        #if DEBUG
+            let consoleLogLevel: MozioLogLevel? = .trace
+        #else
+            let consoleLogLevel: MozioLogLevel? = nil
+        #endif
         let configuration = MozioSDK.Configuration(
             environment: .staging,
-            apiKey: "<YOUR_MOZIO_API_KEY>",
-            googleMapsAPIKey: "<YOUR_GOOGLE_MAPS_API_KEY",
+            apiKey: "<YOUR_MOZIO_API_KEY>", // Also register the URL scheme mz-<YOUR_MOZIO_API_KEY>, see Info.plist
+            googleMapsAPIKey: "<YOUR_GOOGLE_MAPS_API_KEY>",
             appearance: Appearance(colors: sampleLightColorsConfig),
-            logHandlers: [SampleLogHandler()]
+            logHandlers: [SampleLogHandler()],
+            consoleLogLevel: consoleLogLevel
         )
         MozioSDK.shared.setup(configuration: configuration)
     }
@@ -64,7 +72,7 @@ class SceneDelegate: NSObject, UIWindowSceneDelegate {
 }
 
 /// Receives the SDK's logs and unexpected errors, e.g. to forward them to your crash reporting or logging.
-/// The SDK already logs to the console: replace the prints with calls to your tools (see Logging in the README).
+/// Replace the prints with calls to your tools (see Logging in the README).
 struct SampleLogHandler: MozioLogHandler {
     let minimumLevel: MozioLogLevel = .warning
 

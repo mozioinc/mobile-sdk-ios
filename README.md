@@ -12,7 +12,7 @@ Add the Mozio SDK to your project using Swift Package Manager:
 
 1. In Xcode, go to File > Add Packages...
 2. Enter the Mozio SDK repository URL: `https://github.com/mozioinc/mobile-sdk-ios`
-3. Select the version you want to use (we recommend using the latest stable version; log handlers need 0.4.1 or later)
+3. Select the version you want to use (we recommend using the latest stable version; log handlers need 0.4.1 or later, `consoleLogLevel` 0.5.0 or later)
 4. Choose your target where you want to use the SDK
 
 ### 2. Import the SDK
@@ -38,7 +38,8 @@ class SceneDelegate: NSObject, UIWindowSceneDelegate {
             apiKey: "<YOUR_MOZIO_API_KEY>", // Get this from Mozio
             googleMapsAPIKey: "<YOUR_GOOGLE_MAPS_API_KEY>", // Required for map functionality
             appearance: .default, // Use .default or skip for default appearance
-            logHandlers: [] // Optional: forward the SDK's logs and errors, see Logging
+            logHandlers: [], // Optional: forward the SDK's logs and errors, see Logging
+            consoleLogLevel: .info // Optional: the SDK's console log level, nil to turn it off, see Logging
         )
         MozioSDK.shared.setup(configuration: configuration)
     }
@@ -57,9 +58,42 @@ class SceneDelegate: NSObject, UIWindowSceneDelegate {
 
 Use `.production` or `.staging` based on your build configuration. Replace `YOUR_MOZIO_API_KEY` with the appropriate API key provided by Mozio and `YOUR_GOOGLE_MAPS_API_KEY` with your Google Maps API key.
 
+### Register the payment return URL scheme
+
+Some payments leave your app to be confirmed, e.g. 3D Secure or a banking app, and then return to `mz-<YOUR_MOZIO_API_KEY>://`. Add this URL scheme to your app's URL Types (your target's Info tab, or `CFBundleURLTypes` in `Info.plist`), with your API key in place of `<YOUR_MOZIO_API_KEY>`:
+
+```xml
+<key>CFBundleURLTypes</key>
+<array>
+    <dict>
+        <key>CFBundleURLSchemes</key>
+        <array>
+            <string>mz-YOUR_MOZIO_API_KEY</string>
+        </array>
+    </dict>
+</array>
+```
+
+Without it, the user isn't brought back to your app after confirming the payment, and checkout can't finish. The `scene(_:continue:)` and `scene(_:openURLContexts:)` forwarding above hands the return to the SDK.
+
 ## 📝 Logging
 
-The SDK logs to the console: everything in debug builds, `.info` and above otherwise.
+The SDK logs to the console: everything in debug builds, `.info` and above otherwise. Set `consoleLogLevel` to change the level, or to `nil` to turn the SDK's console logs off, e.g. in release builds:
+
+```swift
+#if DEBUG
+    let consoleLogLevel: MozioLogLevel? = .trace
+#else
+    let consoleLogLevel: MozioLogLevel? = nil
+#endif
+
+let configuration = MozioSDK.Configuration(
+    environment: .production,
+    apiKey: "<YOUR_MOZIO_API_KEY>",
+    googleMapsAPIKey: "<YOUR_GOOGLE_MAPS_API_KEY>",
+    consoleLogLevel: consoleLogLevel
+)
+```
 
 To also send the SDK's logs and unexpected errors to your crash reporting or logging, pass log handlers in the configuration. For example, with Firebase Crashlytics:
 
@@ -94,7 +128,8 @@ MozioSDK.shared.setup(configuration: configuration)
 - `log(level:label:message:metadata:)` receives every log at `minimumLevel` or above.
 - `record(error:label:message:metadata:)` receives only unexpected errors (not cancellation, connectivity or location permission ones) logged at `.error` or above, and at `minimumLevel` or above. The error is an `NSError` with its root cause's domain and code only: attach `label`, `message` and `metadata` to the report, e.g. as custom keys. It does nothing by default.
 - Handlers are called on a background queue, one call at a time.
-- Logging is set up by the first `setup` call: call it at app launch, before using the SDK. Log handlers passed to later calls are ignored.
+- Log handlers receive the logs whatever `consoleLogLevel` is.
+- Logging is set up by the first `setup` call: call it at app launch, before using the SDK. Log handlers and `consoleLogLevel` passed to later calls are ignored.
 
 ## 🚀 Using the SDK
 

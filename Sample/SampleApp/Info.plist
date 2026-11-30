@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Payments that redirect (3D Secure, banking apps) return to mz-<YOUR_MOZIO_API_KEY>://: replace YOUR_MOZIO_API_KEY with your API key -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>Mozio payment return</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>mz-YOUR_MOZIO_API_KEY</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
