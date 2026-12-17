@@ -92,8 +92,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "Mozio",
-            url: "https://github.com/mozioinc/mobile-sdk-ios/releases/download/0.5.0/Mozio.xcframework.zip", 
-            checksum: "44d98d21059b801fbe46b857f5b38ac4cb27a0905b0834e974ed22043a4a31b6"
+            url: "https://github.com/mozioinc/mobile-sdk-ios/releases/download/0.5.1/Mozio.xcframework.zip", 
+            checksum: "66afc3a55e21c28386661986f6d5987c386a349e39214c29c6a3fbef8628d08b"
         )
     ]
 )
